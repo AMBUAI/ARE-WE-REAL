@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ARE WE REAL?</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+
+    <canvas id="game" width="384" height="216"></canvas>
+    <canvas id="labels"></canvas>
+    <div id="crt"></div>
+    <div id="vignette"></div>
+    <div id="flash"></div>
+
+    <div id="hud">
+      <div id="objective">A quiet morning in Pixelwood.</div>
+      <div id="daylabel">DAY 1</div>
+      <div id="looplabel" class="hidden">LOOP 1 / 3</div>
+      <div id="acthint" class="hidden">P POSSESS &nbsp;•&nbsp; K SILENCE &nbsp;•&nbsp; U PLANT THOUGHT</div>
+    </div>
+
+    <!-- TOUCH CONTROLS -->
+    <div id="touch" class="hidden">
+      <div id="stick" class="touch-pad" aria-label="Movement joystick">
+        <div id="stick-knob"></div>
+      </div>
+      <div id="act2-touch" class="hidden">
+        <button class="tbtn act" data-code="KeyP">POSSESS</button>
+        <button class="tbtn act" data-code="KeyK">SILENCE</button>
+        <button class="tbtn act" data-code="KeyU">THOUGHT</button>
+      </div>
+      <div class="touch-right">
+        <div class="touch-mini">
+          <button class="tbtn" data-code="KeyI">BAG</button>
+          <button class="tbtn" data-code="KeyJ">JOURNAL</button>
+          <button class="tbtn" data-code="KeyM">MAP</button>
+          <button class="tbtn" data-code="Escape">PAUSE</button>
+        </div>
+        <div class="touch-main">
+          <button class="tbtn round jump" data-code="KeyZ">JUMP</button>
+          <button id="touch-action" class="tbtn round action" data-code="Space">TALK</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="bubble" class="hidden"></div>
+    <div id="toast" class="hidden"></div>
+
+    <div id="dialogue" class="hidden">
+      <button class="close-x" data-close="dialogue" aria-label="Close dialogue">✕</button>
+      <div id="speaker">OLIVER</div>
+      <div id="dtext"></div>
+      <div id="darrow">▼</div>
+    </div>
+
+    <div id="inventory" class="hidden">
+      <button class="close-x" data-close="inventory" aria-label="Close inventory">✕</button>
+      <div class="panel-head">INVENTORY <span class="dim">[I]</span></div>
+      <div id="invlist"></div>
+      <div class="panel-foot">They let you carry things. They don't let you leave.</div>
+    </div>
+
+    <div id="questlog" class="hidden">
+      <button class="close-x" data-close="questlog" aria-label="Close journal">✕</button>
+      <div class="panel-head">JOURNAL <span class="dim">[J]</span></div>
+      <div id="questlist"></div>
+      <div class="panel-foot">Some entries are in a hand you do not recognise.</div>
+    </div>
+
+    <div id="controls" class="hidden">
+      <button class="close-x" data-close="controls" aria-label="Close controls">✕</button>
+      <div class="panel-head">CONTROLS</div>
+      <div>MOVE <span class="dim">WASD / arrows / touch joystick</span></div>
+      <div>TALK <span class="dim">Space / Enter / ACTION button</span></div>
+      <div>JUMP <span class="dim">Z / X / JUMP button</span></div>
+      <div>INVENTORY <span class="dim">I / BAG button</span></div>
+      <div>JOURNAL <span class="dim">J / JOURNAL button</span></div>
+      <div>MAP <span class="dim">M / MAP button</span></div>
+      <div>PAUSE <span class="dim">Esc / PAUSE button</span></div>
+      <div class="q-chapter">AFTER THE GREEN SCREEN</div>
+      <div>POSSESS <span class="dim">P / POSSESS button</span></div>
+      <div>SILENCE <span class="dim">K / SILENCE button</span></div>
+      <div>PLANT A THOUGHT <span class="dim">U / THOUGHT button</span></div>
+      <div class="q-chapter">MOBILE</div>
+      <div>Hold the left joystick to move. Tap ACTION to talk or advance text.</div>
+      <div>Tap the ✕ button on any panel to close it. No keyboard needed.</div>
+      <div>Rotate your phone to landscape before playing.</div>
+      <div class="panel-foot">Nothing here mentions a reset button.</div>
+    </div>
+
+    <!-- TITLE / DASHBOARD -->
+    <div id="title" class="screen">
+      <div class="title-inner">
+        <div id="title-oliver" class="hidden"></div>
+        <div class="dash-head">
+          <div class="title-kicker">A PIXELWOOD STORY</div>
+          <h1>ARE WE REAL?</h1>
+          <div class="tagline">"You were supposed to be playing us. Not talking to us."</div>
+        </div>
+        <div id="dashboard">
+          <div class="dash-card"><span class="dash-label">PLAYTHROUGH</span><b id="dash-session">SESSION 1</b></div>
+          <div class="dash-card"><span class="dash-label">AWARENESS</span><b id="dash-stage">NORMALITY</b></div>
+          <div class="dash-card"><span class="dash-label">STORY</span><b id="dash-quest">A QUIET MORNING</b></div>
+          <div class="dash-card"><span class="dash-label">LOOPS</span><b id="dash-loops">NOT STARTED</b></div>
+          <div class="dash-credit"><span>DEVELOPED BY</span><b>PRAKALP STUDIOS</b></div>
+        </div>
+        <button id="btn-play" class="bigbtn">PLAY</button>
+        <button id="btn-fullscreen" class="fsbtn">⛶ &nbsp;FULLSCREEN</button>
+        <div id="title-final" class="hidden">THE END? &nbsp;•&nbsp; ARE YOU REAL?</div>
+        <div class="title-links">
+          <button id="btn-controls" class="linkbtn">CONTROLS</button>
+          <button id="btn-mute" class="linkbtn">SOUND: ON</button>
+          <button id="btn-wipe" class="linkbtn dimlink">ERASE MEMORY</button>
+        </div>
+      </div>
+      <div id="title-dialogue" class="hidden">
+        <div id="title-speaker">OLIVER</div>
+        <div id="title-text"></div>
+        <div id="title-arrow" class="hidden">▼</div>
+      </div>
+      <div class="title-foot">v0.9.7 &nbsp;•&nbsp; SAVE SLOT 3 &nbsp;•&nbsp; <span id="sessionlabel">SESSION 1</span></div>
+    </div>
+
+    <!-- TERMINAL -->
+    <div id="terminal" class="screen hidden">
+      <div class="term-box">
+        <div class="term-bar">PIXELWOOD DEVELOPMENT CONSOLE <button id="term-close" class="term-x" data-close="terminal" aria-label="Close console">✕</button></div>
+        <pre id="term-out"></pre>
+        <div id="term-choices" class="term-choices"></div>
+      </div>
+    </div>
+
+    <!-- ENDING -->
+    <div id="ending" class="screen hidden">
+      <div class="end-inner">
+        <div id="end-kicker">ENDING</div>
+        <h2 id="end-title"></h2>
+        <div id="end-text"></div>
+        <button id="btn-title" class="bigbtn">RETURN TO TITLE</button>
+      </div>
+    </div>
+
+    <!-- BURNING (LOOP 3) -->
+    <div id="burning" class="screen hidden">
+      <div class="end-inner burn-inner">
+        <div id="burn-kicker">LOOP 3 &nbsp;•&nbsp; THE POND</div>
+        <div class="burn-frame">
+          <canvas id="burncanvas" width="384" height="216"></canvas>
+          <div id="burn-place">THE POND</div>
+        </div>
+        <div id="burn-dialogue">
+          <div id="burn-speaker">THE ONE HOLDING THE MATCH</div>
+          <div id="burn-text"></div>
+        </div>
+        <button id="btn-burn" class="bigbtn hidden">CONTINUE</button>
+      </div>
+    </div>
+
+    <!-- TRUE ENDING -->
+    <div id="trueend" class="screen hidden">
+      <div class="end-inner">
+        <div id="true-kicker">THE LAST PERSON</div>
+        <h2 id="true-title">ARE WE REAL?</h2>
+        <div id="true-text"></div>
+        <div id="true-end">THE END</div>
+        <div class="epi-buttons">
+          <button id="btn-true-restart" class="bigbtn">PLAY AGAIN</button>
+          <button id="btn-true-title" class="linkbtn">RETURN TO TITLE</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EPILOGUE -->
+    <div id="epilogue" class="screen hidden">
+      <div class="end-inner">
+        <div id="epi-kicker">EPILOGUE</div>
+        <h2 id="epi-title">ARE YOU REAL?</h2>
+        <div class="epi-body">
+          <div id="epi-char"></div>
+          <div id="epi-text"></div>
+        </div>
+        <div id="epi-stats"></div>
+        <div class="epi-buttons">
+          <button id="btn-epi-wake" class="bigbtn">WAKE UP AGAIN</button>
+          <button id="btn-epi-title" class="linkbtn">RETURN TO TITLE</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAP -->
+    <div id="map" class="screen hidden">
+      <div class="map-inner">
+        <button class="close-x" data-close="map" aria-label="Close map">✕</button>
+        <div class="panel-head">PIXELWOOD MAP <span class="dim">[M]</span></div>
+        <div class="map-wrap">
+          <canvas id="mapcanvas" width="144" height="102"></canvas>
+          <div id="maplabels"></div>
+          <div id="mapyou">◆ YOU</div>
+        </div>
+        <div class="panel-foot" id="mapfoot">THE TERMINAL IS NORTH, UP CENTRAL AVENUE.</div>
+      </div>
+    </div>
+
+    <!-- DEATH -->
+    <div id="death" class="screen hidden">
+      <div class="end-inner">
+        <div id="death-kicker">THE TOWN FOUND YOU</div>
+        <h2 id="death-title"></h2>
+        <div id="death-text"></div>
+        <button id="btn-death" class="bigbtn">FACE WHAT HAPPENED</button>
+      </div>
+    </div>
+
+    <!-- PAUSE -->
+    <div id="pause" class="screen hidden">
+      <div class="end-inner">
+        <button class="close-x" data-close="pause" aria-label="Resume game">✕</button>
+        <h2>PAUSED</h2>
+        <div class="pause-note">The village waits. It is very good at waiting.</div>
+        <button id="btn-resume" class="bigbtn">RESUME</button>
+        <button id="btn-quit" class="linkbtn">QUIT TO TITLE</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="rotate">
+    <div class="rotate-inner">
+      <div class="rotate-icon">↻</div>
+      <div class="rotate-title">TURN YOUR PHONE</div>
+      <p>ARE WE REAL? is built for landscape.<br>Rotate sideways to play.</p>
+    </div>
+  </div>
+</div>
+
+<script src="js/core.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/world.js"></script>
+<script src="js/dialogue.js"></script>
+<script src="js/quests.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
