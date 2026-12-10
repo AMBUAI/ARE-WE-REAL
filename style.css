@@ -12,6 +12,11 @@ html,body{
   margin:0;
   height:100%;
   overflow:hidden;
+  overscroll-behavior:none;
+  touch-action:none;
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-touch-callout:none;
   background:#05060a;
   color:var(--ink);
   font-family:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
@@ -19,7 +24,9 @@ html,body{
 }
 
 #app{
+  width:100%;
   height:100%;
+  padding:env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
   display:grid;
   place-items:center;
   background:radial-gradient(ellipse at 50% 38%,#151827 0%,#070810 60%,#030409 100%);
@@ -28,12 +35,18 @@ html,body{
 #stage{
   position:relative;
   width:min(100vw,177.7778vh);
+  width:min(calc(100vw - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)),calc((100vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) * 1.777778));
+  max-width:100%;
+  max-height:100%;
   aspect-ratio:16/9;
   background:#000;
   overflow:hidden;
   font-size:clamp(7px,1.42vw,20px);
   box-shadow:0 0 0 2px #202438,0 24px 70px rgba(0,0,0,.9);
+  -webkit-user-select:none;
   user-select:none;
+  -webkit-touch-callout:none;
+  touch-action:none;
 }
 
 canvas#game{
@@ -215,7 +228,7 @@ canvas#labels{
     text-align:center;
     background:radial-gradient(circle at 50% 35%,#151827,#030409 80%);
     color:var(--ink);
-    padding:2em;
+    padding:max(2em, env(safe-area-inset-top, 0px)) max(2em, env(safe-area-inset-right, 0px)) max(2em, env(safe-area-inset-bottom, 0px)) max(2em, env(safe-area-inset-left, 0px));
   }
   .rotate-icon{font-size:4em;color:var(--accent);animation:spin 2.5s ease-in-out infinite}
   .rotate-title{margin:.4em 0;font-size:1.5em;letter-spacing:.18em;color:#fff}
@@ -330,7 +343,7 @@ canvas#labels{
 /* the bag can hold a lot — keep the list vertical and inside the frame */
 #inventory,#controls{max-height:82%}
 #inventory{overflow:hidden}
-#controls{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;-ms-overflow-style:none}
+#controls{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;-ms-overflow-style:none}
 #controls::-webkit-scrollbar{display:none;width:0;height:0}
 #invlist{
   display:block!important;
@@ -338,6 +351,7 @@ canvas#labels{
   flex:1 1 auto;
   overflow-y:auto;
   overscroll-behavior:contain;
+  touch-action:pan-y;
   -webkit-overflow-scrolling:touch;
   scrollbar-width:none;
   -ms-overflow-style:none;
@@ -402,7 +416,7 @@ canvas#labels{
 
 /* ---------- journal ---------- */
 #questlog{max-height:78%;overflow:hidden}
-#questlist{max-height:24em;overflow-y:auto;line-height:1.45;padding-right:.4em}
+#questlist{max-height:24em;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;line-height:1.45;padding-right:.4em}
 #questlist::-webkit-scrollbar{width:.35em}
 #questlist::-webkit-scrollbar-thumb{background:#4a5070}
 .q-entry{margin:.55em 0 0!important;display:block!important}
@@ -552,6 +566,7 @@ canvas#labels{
 #end-text,#death-text,#true-text,#burn-text,#epi-text,#dtext,#title-text{
   overflow-y:auto;
   overscroll-behavior:contain;
+  touch-action:pan-y;
   -webkit-overflow-scrolling:touch;
   scrollbar-width:none;
   -ms-overflow-style:none;

@@ -183,7 +183,11 @@ window.AWR = window.AWR || {};
       A.Audio.sfx('blip');
     });
     A.$('btn-wipe').addEventListener('click', function () {
-      if (!window.confirm('Erase all of Pixelwood\'s memories?')) return;
+      var ok = true;
+      try {
+        if (typeof window.confirm === 'function') ok = window.confirm('Erase all of Pixelwood\'s memories?');
+      } catch (e) { ok = true; }
+      if (!ok) return;
       A.Save.wipe(); d = A.Save.data;
       A.buildWorld(); setupEntities(); refreshTitle();
       A.Audio.sfx('glitch');

@@ -1,0 +1,8 @@
+{
+  "appId": "com.prakalpstudios.arewereal",
+  "appName": "ARE WE REAL?",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": true
+  }
+}

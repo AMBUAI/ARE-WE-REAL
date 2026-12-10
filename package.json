@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "build": "node -e \"console.log('Static site ready')\"",
+    "build": "node -e \"const fs=require('fs');fs.rmSync('dist',{recursive:true,force:true});fs.mkdirSync('dist',{recursive:true});fs.copyFileSync('index.html','dist/index.html');fs.copyFileSync('style.css','dist/style.css');fs.cpSync('js','dist/js',{recursive:true});console.log('Built static bundle into dist/')\"",
     "lint": "node -e \"const fs=require('fs'),cp=require('child_process');['server.js',...fs.readdirSync('js').filter(f=>f.endsWith('.js')).map(f=>'js/'+f)].forEach(f=>cp.execFileSync(process.execPath,['--check',f]))\""
   },
   "dependencies": {

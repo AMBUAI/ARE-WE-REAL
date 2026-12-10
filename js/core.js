@@ -60,6 +60,10 @@ window.AWR = window.AWR || {};
       });
       window.addEventListener('keyup', function (e) { self.down[e.code] = false; });
       window.addEventListener('blur', function () { self.down = {}; self.virtual.x = 0; self.virtual.y = 0; });
+      try {
+        document.addEventListener('gesturestart', function (e) { e.preventDefault(); }, { passive: false });
+        document.addEventListener('gesturechange', function (e) { e.preventDefault(); }, { passive: false });
+      } catch (e) { /* ignore on browsers without gesture events */ }
       this.initTouch();
     },
     press: function (c) { this.pressed[c] = true; this.down[c] = true; },
